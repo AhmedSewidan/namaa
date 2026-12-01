@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نماء | NAMAA — المنصة الزراعية الذكية</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#1B5B38',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#14472B',
+            'primary-container': '#E3F1E5',
+            'on-primary-container': '#134227',
+            'secondary': '#E5A93B',
+            'on-secondary': '#281900',
+            'secondary-container': '#FEF3D6',
+            'on-secondary-container': '#604100',
+            'tertiary': '#2B7A9E',
+            'on-tertiary': '#FFFFFF',
+            'tertiary-container': '#E1EFF6',
+            'on-tertiary-container': '#003549',
+            'cream-container': '#F5EFE6',
+            'on-cream-container': '#432C00',
+            'surface': '#F4F7F4',
+            'on-surface': '#131E18',
+            'on-surface-variant': '#556159',
+            'surface-card': '#FFFFFF',
+            'on-surface-card': '#131E18',
+            'surface-muted': '#F7F9F7',
+            'on-surface-muted': '#556159',
+            'outline': '#87948B',
+            'outline-variant': '#DCE5DB',
+            'success': '#1B5B38',
+            'on-success': '#FFFFFF',
+            'success-container': '#E3F1E5',
+            'on-success-container': '#134227',
+            'warning': '#B47B15',
+            'on-warning': '#1F1F1F',
+            'warning-container': '#FEF3D6',
+            'on-warning-container': '#604100',
+            'error': '#C53030',
+            'on-error': '#FFFFFF',
+            'error-container': '#FDE8E8',
+            'on-error-container': '#690005',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+            '4xl': '48px',
+          },
+          fontFamily: {
+            'display': ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', 'sans-serif'],
+            'headline': ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', 'sans-serif'],
+            'title': ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', 'sans-serif'],
+            'body': ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', 'sans-serif'],
+            'label': ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    @keyframes hero-gradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes float-particle { 0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.35; } 50% { transform: translateY(-22px) translateX(10px) scale(1.25); opacity: 0.75; } }
+    @keyframes float-leaf { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-16px) rotate(12deg); } }
+    @keyframes wheat-sway { 0%, 100% { transform: rotate(-2deg) translateY(0px); } 50% { transform: rotate(2.5deg) translateY(-4px); } }
+    @keyframes fade-in-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes page-enter-anim { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes calm-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 169, 59, 0.55); } 50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(229, 169, 59, 0); } }
+    @keyframes breathe-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 59, 0.45); } 50% { box-shadow: 0 0 0 10px rgba(229, 169, 59, 0); } }
+    @keyframes gold-shimmer { 0% { transform: translateX(140%) skewX(-20deg); } 35%, 100% { transform: translateX(-180%) skewX(-20deg); } }
+    @keyframes icon-bounce-spin { 0% { transform: scale(1) rotate(0deg); } 40% { transform: scale(1.2) rotate(-10deg) translateY(-4px); } 70% { transform: scale(1.12) rotate(6deg) translateY(-2px); } 100% { transform: scale(1.15) rotate(-4deg) translateY(-3px); } }
+    @keyframes ripple-expand { to { transform: scale(3.5); opacity: 0; } }
+    @keyframes drawer-slide { from { opacity: 0; transform: translateY(-10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes accept-highlight { 0% { box-shadow: 0 0 0 0 rgba(27, 91, 56, 0.45); } 50% { box-shadow: 0 0 0 12px rgba(27, 91, 56, 0); } 100% { box-shadow: none; } }
+    @keyframes typing-dot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-6px); opacity: 1; } }
+
+    .living-hero {
+      background: linear-gradient(125deg, #1B5B38 0%, #247047 48%, #134429 100%);
+      background-size: 200% 200%;
+      animation: hero-gradient 10s ease-in-out infinite;
+    }
+    .hero-particle-1 { animation: float-particle 5.5s ease-in-out infinite; }
+    .hero-particle-2 { animation: float-particle 7s ease-in-out 1.2s infinite; }
+    .hero-particle-3 { animation: float-leaf 6.5s ease-in-out 0.6s infinite; }
+    .animate-wheat-sway { transform-origin: bottom center; animation: wheat-sway 5.5s ease-in-out infinite; }
+    .animate-fade-up-1 { animation: fade-in-up 0.55s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-fade-up-2 { animation: fade-in-up 0.55s cubic-bezier(0.2, 0, 0, 1) 0.12s both; }
+    .animate-fade-up-3 { animation: fade-in-up 0.55s cubic-bezier(0.2, 0, 0, 1) 0.24s both; }
+    .animate-calm-pulse { animation: calm-pulse 2.2s ease-in-out infinite; }
+    .animate-breathe-glow { animation: breathe-glow 2.6s ease-in-out infinite; }
+    .drawer-open { animation: drawer-slide 0.22s cubic-bezier(0.2, 0, 0, 1) both; }
+    .accept-pulse { animation: accept-highlight 0.75s ease-out; }
+    .dot-1 { animation: typing-dot 1.2s ease-in-out infinite; }
+    .dot-2 { animation: typing-dot 1.2s ease-in-out 0.2s infinite; }
+    .dot-3 { animation: typing-dot 1.2s ease-in-out 0.4s infinite; }
+
+    /* Page Tab Transitions */
+    .page-view { display: none; }
+    .page-view.active-page {
+      display: block;
+      animation: page-enter-anim 0.35s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .page-view.leaving-page {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s cubic-bezier(0.2, 0, 0, 1), transform 0.55s cubic-bezier(0.2, 0, 0, 1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .namaa-card { transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s ease-out, border-color 0.2s ease-out; }
+    .namaa-card:hover { transform: translateY(-8px) scale(1.015); box-shadow: 0 20px 36px -10px rgba(19, 30, 24, 0.16); }
+    .namaa-card-mint:hover { box-shadow: 0 22px 38px -10px rgba(27, 91, 56, 0.28); }
+    .namaa-card-sky:hover { box-shadow: 0 22px 38px -10px rgba(43, 122, 158, 0.30); }
+    .namaa-card-cream:hover { box-shadow: 0 22px 38px -10px rgba(229, 169, 59, 0.30); }
+    .namaa-card-gold:hover { box-shadow: 0 22px 38px -10px rgba(217, 119, 6, 0.30); }
+
+    .namaa-icon-circle { transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1); }
+    .namaa-card:hover .namaa-icon-circle { animation: icon-bounce-spin 0.55s cubic-bezier(0.2, 0, 0, 1) forwards; }
+
+    .namaa-btn { position: relative; overflow: hidden; transition: transform 0.16s ease-out, background-color 0.18s ease-out, box-shadow 0.18s ease-out; cursor: pointer; }
+    .namaa-btn:active { transform: scale(0.96); }
+    .namaa-gold-cta::before {
+      content: ""; position: absolute; inset: 0; width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: gold-shimmer 3.8s ease-in-out infinite; pointer-events: none;
+    }
+    .namaa-gold-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -6px rgba(229, 169, 59, 0.55); }
+    .ripple-wave { position: absolute; border-radius: 9999px; background: rgba(255, 255, 255, 0.4); transform: scale(0); animation: ripple-expand 0.55s ease-out forwards; pointer-events: none; }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; bottom: 4px; right: 16px; left: 16px; height: 2px;
+      background-color: #E5A93B; transform: scaleX(0); transform-origin: center; transition: transform 0.22s ease-out;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .navbar-scrolled { box-shadow: 0 12px 28px -6px rgba(19, 30, 24, 0.26); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .living-hero, .hero-particle-1, .hero-particle-2, .hero-particle-3, .animate-wheat-sway, .animate-fade-up-1, .animate-fade-up-2, .animate-fade-up-3, .animate-calm-pulse, .animate-breathe-glow, .namaa-gold-cta::before, .page-view.active-page { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .namaa-card:hover { transform: none; }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased flex flex-col min-h-screen">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header id="top-navbar" class="sticky top-0 z-30 bg-primary text-on-primary border-b border-on-primary/15 transition-shadow duration-surface-enter">
+    <div class="max-w-7xl mx-auto px-2xl py-lg flex flex-wrap items-center justify-between gap-lg">
+      <!-- Brand Logo -->
+      <button type="button" data-page="home" class="page-switch-trigger flex items-center gap-md shrink-0 text-right">
+        <div class="w-11 h-11 rounded-md bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
+          <!-- حط مسار أو اسم صورة اللوجو هنا -->
+          <img src="logo.png" alt="شعار نماء" class="w-full h-full object-contain">
+        </div>
+        <span class="font-headline text-headline-md text-on-primary">نماء | NAMAA</span>
+      </button>
+
+      <!-- Main Navigation Tabs -->
+      <nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center justify-center gap-xs">
+        <button type="button" data-page="home" class="main-nav-tab page-switch-trigger px-lg py-sm rounded-full bg-surface-card text-primary font-label transition-colors duration-state-change">
+          <span class="text-label-lg">الرئيسية</span>
+        </button>
+        <button type="button" data-page="lands" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+          <span class="text-label-lg">أراضي ومحاصيلي</span>
+        </button>
+        <button type="button" data-page="irrigation" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+          <span class="text-label-lg">جدول الري</span>
+        </button>
+        <button type="button" data-page="waste" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+          <span class="text-label-lg">بيع المخلفات</span>
+        </button>
+        <button type="button" data-page="ask" class="main-nav-tab page-switch-trigger nav-link px-lg py-sm rounded-full text-on-primary/90 hover:bg-on-primary/10 font-label transition-colors duration-state-change">
+          <span class="text-label-lg">اسأل نماء</span>
+        </button>
+      </nav>
+
+      <!-- Notifications, Profile, Ask CTA -->
+      <div class="flex items-center gap-md shrink-0 relative">
+        <div class="relative inline-flex">
+          <button id="notif-bell-btn" type="button" aria-label="الإشعارات" aria-expanded="false" class="namaa-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-on-primary/10 hover:bg-on-primary/20 text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <span id="notif-badge" style="position: absolute; top: -4px; right: -4px; z-index: 10;" class="animate-calm-pulse pointer-events-none inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-secondary text-on-secondary font-label tabular-nums shadow-sm">
+            <span class="text-label-sm">3</span>
+          </span>
+        </div>
+
+        <!-- Notifications Drawer -->
+        <div id="notif-dropdown" class="hidden absolute top-14 left-0 w-80 sm:w-96 bg-surface-card text-on-surface border border-outline-variant rounded-xl shadow-lg p-lg flex-col gap-md z-40">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+            <span class="font-title text-title-md text-on-surface">الإشعارات</span>
+            <button id="mark-read-btn" type="button" class="font-label text-label-sm text-primary hover:underline">تحديد الكل كمقروء</button>
+          </div>
+          <div class="flex items-center gap-xs">
+            <button type="button" data-notif-filter="all" class="notif-filter-btn px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">الكل</button>
+            <button type="button" data-notif-filter="irrigation" class="notif-filter-btn px-md py-xs rounded-full bg-surface-muted text-on-surface-variant font-label text-label-sm">الري</button>
+            <button type="button" data-notif-filter="weather" class="notif-filter-btn px-md py-xs rounded-full bg-surface-muted text-on-surface-variant font-label text-label-sm">الطقس</button>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div data-notif-cat="irrigation" class="notif-item p-sm rounded-lg bg-surface-muted flex items-start gap-sm">
+              <span class="notif-dot w-2 h-2 rounded-full bg-secondary mt-xs shrink-0"></span>
+              <div>
+                <p class="font-label text-label-md text-on-surface">تنبيه ري — أرض القمح</p>
+                <p class="font-body text-body-sm text-on-surface-variant">موعد الري بكرة الساعة 6 الصبح</p>
+              </div>
+            </div>
+            <div data-notif-cat="weather" class="notif-item p-sm rounded-lg bg-surface-muted flex items-start gap-sm">
+              <span class="notif-dot w-2 h-2 rounded-full bg-secondary mt-xs shrink-0"></span>
+              <div>
+                <p class="font-label text-label-md text-on-surface">تنبيه طقس دافئ اليوم</p>
+                <p class="font-body text-body-sm text-on-surface-variant">درجة الحرارة 38°م — يفضل الري فجراً</p>
+              </div>
+            </div>
+            <div data-notif-cat="irrigation" class="notif-item p-sm rounded-lg bg-surface-muted flex items-start gap-sm">
+              <span class="notif-dot w-2 h-2 rounded-full bg-secondary mt-xs shrink-0"></span>
+              <div>
+                <p class="font-label text-label-md text-on-surface">تم صيانة بوابة ترعة النصر</p>
+                <p class="font-body text-body-sm text-on-surface-variant">ضغط المياه عاد لمعدله الطبيعي</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-sm px-md py-xs rounded-full bg-on-primary/10">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline">
+            <span class="text-label-lg">أ</span>
+          </div>
+          <span class="font-label text-label-lg text-on-primary">عم أحمد</span>
+        </div>
+
+        <button type="button" data-page="ask" class="page-switch-trigger namaa-btn namaa-gold-cta animate-breathe-glow inline-flex items-center gap-xs bg-secondary hover:bg-secondary-container text-on-secondary px-lg py-sm rounded-full font-label">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          <span class="text-label-lg">اسأل نماء</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== 1. الرئيسية (HOME) ==================== -->
+    <div id="page-home" class="page-view active-page">
+      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-10 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
+        <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute top-28 left-1/4 w-3 h-3 rounded-full bg-on-primary/30"></span>
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute bottom-16 right-1/3 w-5 h-5 rounded-full bg-secondary/25"></span>
+        <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
+          <path d="M60 112V28M60 46C52 42 48 34 50 26C56 28 60 36 60 46ZM60 46C68 42 72 34 70 26C64 28 60 36 60 46ZM60 66C52 62 48 54 50 46C56 48 60 56 60 66ZM60 66C68 62 72 54 70 46C64 48 60 56 60 66Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-col gap-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-xl">
+              <span class="animate-fade-up-1 inline-flex items-center gap-sm self-start px-lg py-xs rounded-full bg-secondary-container text-on-secondary-container font-label">
+                <span class="animate-calm-pulse w-2.5 h-2.5 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                <span class="text-label-lg">حالة اليوم: طقس دافئ 38°م • ري أرض القمح غداً 6 صباحاً</span>
+              </span>
+              <h1 class="animate-fade-up-2 font-display text-display-lg text-on-primary text-balance">
+                أهلاً بيك يا عم أحمد في منصة نماء
+              </h1>
+              <p class="animate-fade-up-2 font-body text-body-lg text-on-primary/90 max-w-prose">
+                كل اللي تحتاجه لإدارة أرضك ومحاصيلك، متابعة مواعيد الري، وبيع مخلفاتك الزراعية لأقرب مصنع في مكان واحد بسيط وسهل.
+              </p>
+              <div class="animate-fade-up-3 flex flex-wrap items-center gap-lg pt-sm">
+                <button type="button" data-page="lands" class="page-switch-trigger namaa-btn namaa-gold-cta inline-flex items-center gap-sm bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-md font-label">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+                  <span class="text-title-md">تابع أراضيك ومحاصيلك</span>
+                </button>
+                <button type="button" data-page="waste" class="page-switch-trigger namaa-btn inline-flex items-center gap-sm bg-on-primary/15 hover:bg-on-primary/25 text-on-primary px-2xl py-lg rounded-md font-label">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+                  <span class="text-title-md">اعرض مخلفات للبيع</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="animate-fade-up-3 lg:col-span-5 bg-surface-card text-on-surface rounded-xl p-2xl flex flex-col gap-xl shadow-md">
+              <div class="flex items-center justify-between gap-md pb-md border-b border-outline-variant">
+                <h2 class="font-headline text-headline-md text-on-surface">ملخص يومك الزراعي</h2>
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label">
+                  <span class="animate-calm-pulse w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span class="text-label-md">نشط اليوم</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-lg">
+                <div class="flex items-center gap-lg">
+                  <div class="w-12 h-12 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">موعد الري الجاي: بكرة 6 الصبح</p>
+                    <p class="font-body text-body-md text-on-surface-variant">أرض القمح (5 فدان) — ترعة النصر</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-lg">
+                  <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">factory</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">طلبين شراء لمخلفاتك</p>
+                    <p class="font-body text-body-md text-on-surface-variant">قش أرز 2 طن وحطب ذرة 4 طن</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Stats Strip -->
+          <div class="animate-fade-up-3 grid grid-cols-1 md:grid-cols-3 gap-lg pt-md">
+            <div class="bg-surface-card text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface-variant">أراضيك الموثقة</span>
+                <span class="font-headline text-headline-lg text-primary tabular-nums"><span class="live-counter" data-target="3">0</span> أراضي</span>
+              </div>
+              <div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+              </div>
+            </div>
+            <div class="bg-surface-card text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface-variant">موعد الري القادم خلال</span>
+                <span class="live-irrigation-countdown font-mono text-headline-lg text-tertiary tabular-nums">14:22:45</span>
+              </div>
+              <div class="w-14 h-14 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">schedule</span>
+              </div>
+            </div>
+            <div class="bg-surface-card text-on-surface rounded-xl p-xl flex items-center justify-between gap-md shadow-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface-variant">عروض شراء جديدة</span>
+                <span class="font-headline text-headline-lg text-on-secondary-container tabular-nums"><span class="live-counter" data-target="2">0</span> عروض</span>
+              </div>
+              <div class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_offer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Card Quick Actions -->
+      <section class="max-w-7xl mx-auto px-2xl py-4xl flex flex-col gap-2xl">
+        <header class="reveal flex flex-col gap-xs text-center max-w-2xl mx-auto">
+          <h2 class="font-headline text-headline-lg text-on-surface">تقدر تعمل إيه النهارده؟</h2>
+          <p class="font-body text-body-lg text-on-surface-variant">اختار الخدمة اللي محتاجها بضغطة واحدة</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2xl items-stretch">
+          <button type="button" data-page="lands" class="page-switch-trigger text-right reveal namaa-card namaa-card-mint h-full bg-primary-container text-on-primary-container rounded-xl p-3xl flex items-center gap-2xl border border-transparent hover:border-primary">
+            <div class="namaa-icon-circle w-20 h-20 rounded-full bg-surface-card text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-display-lg" aria-hidden="true">eco</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-headline-md">أراضي ومحاصيلي</h3>
+              <p class="font-body text-body-lg text-on-primary-container">تابع أرضك ومحصولك وقدّم طلبات توثيق الأراضي الجديدة بسهولة</p>
+            </div>
+          </button>
+
+          <button type="button" data-page="irrigation" class="page-switch-trigger text-right reveal namaa-card namaa-card-sky h-full bg-tertiary-container text-on-tertiary-container rounded-xl p-3xl flex items-center gap-2xl border border-transparent hover:border-tertiary">
+            <div class="namaa-icon-circle w-20 h-20 rounded-full bg-surface-card text-tertiary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-display-lg" aria-hidden="true">water_drop</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-headline-md">جدول الري</h3>
+              <p class="font-body text-body-lg text-on-tertiary-container">اعرف مواعيد الري بتاعتك في كل أرض وتابع تنبيهات المياه</p>
+            </div>
+          </button>
+
+          <button type="button" data-page="waste" class="page-switch-trigger text-right reveal namaa-card namaa-card-cream h-full bg-cream-container text-on-cream-container rounded-xl p-3xl flex items-center gap-2xl border border-transparent hover:border-secondary">
+            <div class="namaa-icon-circle w-20 h-20 rounded-full bg-surface-card text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-display-lg" aria-hidden="true">shopping_bag</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-headline-md">بيع مخلفات زراعية</h3>
+              <p class="font-body text-body-lg text-on-cream-container">اعرض قش الأرز وحطب الذرة واستقبل عروض المصانع مباشرة</p>
+            </div>
+          </button>
+
+          <button type="button" data-page="irrigation" class="page-switch-trigger text-right reveal namaa-card namaa-card-gold h-full bg-secondary-container text-on-secondary-container rounded-xl p-3xl flex items-center gap-2xl border border-transparent hover:border-warning">
+            <div class="namaa-icon-circle w-20 h-20 rounded-full bg-surface-card text-warning flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-display-lg" aria-hidden="true">support_agent</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-headline-md">طلب خدمة أو شكوى</h3>
+              <p class="font-body text-body-lg text-on-secondary-container">ابعت شكوى ري أو اطلب خدمة زراعية من الجمعية فوراً</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Latest News -->
+      <section class="bg-surface-card border-t border-b border-outline-variant py-4xl">
+        <div class="max-w-7xl mx-auto px-2xl flex flex-col gap-2xl">
+          <header class="reveal flex flex-wrap items-center justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface">آخر الأخبار والإشعارات</h2>
+              <p class="font-body text-body-lg text-on-surface-variant">أحدث التنبيهات الخاصة بأرضك ومواعيد الري وطلبات الشراء</p>
+            </div>
+            <span class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-secondary-container text-on-secondary-container font-label tabular-nums">
+              <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+              <span class="text-label-lg">3 إشعارات جديدة</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <article class="reveal namaa-card h-full bg-surface-muted border border-outline-variant rounded-xl p-2xl flex flex-col justify-between gap-lg">
+              <div class="flex items-start gap-md">
+                <div class="namaa-icon-circle w-12 h-12 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">تنبيه ري</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">موعد الري بكرة الساعة 6 الصبح — أرض القمح، القطاع 2</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-on-surface-variant">منذ ساعة</span>
+            </article>
+
+            <article class="reveal namaa-card h-full bg-surface-muted border border-outline-variant rounded-xl p-2xl flex flex-col justify-between gap-lg">
+              <div class="flex items-start gap-md">
+                <div class="namaa-icon-circle w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">طلب شراء جديد</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">مصنع التدوير بالعاشر من رمضان عايز يشتري قش أرز 2 طن</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-on-surface-variant">امبارح</span>
+            </article>
+
+            <article class="reveal namaa-card h-full bg-surface-muted border border-outline-variant rounded-xl p-2xl flex flex-col justify-between gap-lg">
+              <div class="flex items-start gap-md">
+                <div class="namaa-icon-circle w-12 h-12 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-lg text-on-surface">تم قبول طلبك</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">الجمعية الزراعية وافقت على طلب توثيق أرض القمح (5 فدان)</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-on-surface-variant">من يومين</span>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. أراضي ومحاصيلي (MY LANDS) ==================== -->
+    <div id="page-lands" class="page-view">
+      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
+        <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
+        <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
+          <path d="M60 112V28M60 46C52 42 48 34 50 26C56 28 60 36 60 46ZM60 46C68 42 72 34 70 26C64 28 60 36 60 46ZM60 66C52 62 48 54 50 46C56 48 60 56 60 66ZM60 66C68 62 72 54 70 46C64 48 60 56 60 66Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-wrap items-center justify-between gap-2xl">
+          <div class="animate-fade-up-1 flex flex-col gap-md max-w-2xl">
+            <h1 class="font-display text-display-lg text-on-primary">أراضي ومحاصيلي</h1>
+            <p class="font-body text-body-lg text-on-primary/90">
+              تابع حالة توثيق أراضيك الزراعية ومساحتها والمحاصيل المزروعة فيها، وقدّم طلب توثيق أرض جديدة بضغطة زر.
+            </p>
+          </div>
+          <button id="open-land-modal" type="button" class="namaa-btn namaa-gold-cta inline-flex items-center justify-center gap-md bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-md font-label">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+            <span class="text-title-md">توثيق أرض جديدة</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-2xl py-4xl flex flex-col gap-2xl">
+        <div class="reveal flex flex-wrap items-center justify-between gap-md">
+          <h2 class="font-headline text-headline-lg text-on-surface">الأراضي الموثقة وطلبات التوثيق</h2>
+          <span id="lands-summary" class="font-label text-label-lg text-on-surface-variant tabular-nums">إجمالي: 3 أراضٍ (10 فدان)</span>
+        </div>
+
+        <div id="lands-list" class="flex flex-col gap-2xl">
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-3xl flex flex-wrap items-center justify-between gap-2xl">
+            <div class="flex items-center gap-2xl">
+              <div class="namaa-icon-circle w-20 h-20 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">grass</span>
+              </div>
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-md">
+                  <h3 class="font-headline text-headline-md text-on-surface">أرض القمح</h3>
+                  <span class="inline-flex items-center px-lg py-xs rounded-full bg-success-container text-on-success-container font-label text-label-lg">مقبولة</span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface-variant tabular-nums">المساحة: 5 فدان • المحصول: قمح شتوي • محافظة الجيزة</p>
+                <p class="font-body text-body-md text-on-surface-variant">نوع التربة: طينية خصبة • موثقة لدى جمعية البدرشين الزراعية</p>
+              </div>
+            </div>
+            <button type="button" data-page="irrigation" class="page-switch-trigger namaa-btn inline-flex items-center gap-sm bg-tertiary-container text-on-tertiary-container px-xl py-md rounded-md font-label hover:border-tertiary border border-transparent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+              <span class="text-label-lg">شوف موعد الري</span>
+            </button>
+          </article>
+
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-3xl flex flex-wrap items-center justify-between gap-2xl">
+            <div class="flex items-center gap-2xl">
+              <div class="namaa-icon-circle w-20 h-20 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">park</span>
+              </div>
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-md">
+                  <h3 class="font-headline text-headline-md text-on-surface">أرض البرسيم</h3>
+                  <span class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-warning-container text-on-warning-container font-label">
+                    <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span class="text-label-lg">قيد المراجعة</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface-variant tabular-nums">المساحة: 3 فدان • المحصول: برسيم • محافظة الشرقية</p>
+                <p class="font-body text-body-md text-on-surface-variant">طلب التوثيق أُرسل إلى الجمعية الزراعية من يومين وجاري المراجعة</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-3xl flex flex-wrap items-center justify-between gap-2xl">
+            <div class="flex items-center gap-2xl">
+              <div class="namaa-icon-circle w-20 h-20 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">eco</span>
+              </div>
+              <div class="flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center gap-md">
+                  <h3 class="font-headline text-headline-md text-on-surface">أرض الخضار</h3>
+                  <span class="inline-flex items-center px-lg py-xs rounded-full bg-error-container text-on-error-container font-label text-label-lg">مرفوضة</span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface-variant tabular-nums">المساحة: 2 فدان • المحصول: خضروات • محافظة الجيزة</p>
+                <p class="font-body text-body-md text-on-error-container">سبب الرفض: صورة عقد الملكية مش واضحة — برجاء إعادة رفع صورة أوضح</p>
+              </div>
+            </div>
+            <button type="button" class="open-land-modal-btn namaa-btn inline-flex items-center gap-sm bg-surface-card text-primary border border-primary hover:bg-primary-container px-xl py-md rounded-md font-label">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_document</span>
+              <span class="text-label-lg">تعديل وإعادة إرسال</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 3. جدول الري والشكاوى (IRRIGATION) ==================== -->
+    <div id="page-irrigation" class="page-view">
+      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
+        <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
+        <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
+          <path d="M60 112V28M60 46C52 42 48 34 50 26C56 28 60 36 60 46ZM60 46C68 42 72 34 70 26C64 28 60 36 60 46ZM60 66C52 62 48 54 50 46C56 48 60 56 60 66ZM60 66C68 62 72 54 70 46C64 48 60 56 60 66Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-wrap items-center justify-between gap-2xl">
+          <div class="animate-fade-up-1 flex flex-col gap-md max-w-2xl">
+            <h1 class="font-display text-display-lg text-on-primary">جدول الري والشكاوى</h1>
+            <p class="font-body text-body-lg text-on-primary/90">
+              اعرف مواعيد الري القادمة لكل أرض بالتفصيل، ولو عندك مشكلة في المياه تقدر تبلغ مسؤول الري في ثواني.
+            </p>
+          </div>
+          <button id="open-complaint-modal" type="button" class="namaa-btn namaa-gold-cta inline-flex items-center justify-center gap-md bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-md font-label">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">report_problem</span>
+            <span class="text-title-md">تقديم شكوى ري</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-2xl py-4xl flex flex-col gap-2xl">
+        <h2 class="reveal font-headline text-headline-lg text-on-surface">مواعيد الري القادمة</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2xl items-stretch">
+          <article class="reveal namaa-card h-full bg-tertiary-container text-on-tertiary-container rounded-xl p-3xl flex flex-col justify-between gap-xl border border-tertiary/20">
+            <div class="flex items-start gap-xl">
+              <div class="namaa-icon-circle w-16 h-16 rounded-full bg-surface-card text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">water_drop</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg">أرض القمح (5 فدان)</span>
+                <h3 class="font-headline text-headline-md tabular-nums">موعد الري الجاي: بكرة الساعة 6 الصبح</h3>
+                <p class="font-mono text-label-lg text-on-tertiary-container tabular-nums">متبقي: <span class="live-irrigation-countdown">14:22:45</span></p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-md pt-lg border-t border-tertiary/15">
+              <span class="font-body text-body-lg">ترعة النصر • القطاع 2</span>
+              <span class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-surface-card text-tertiary font-label">
+                <span class="animate-calm-pulse w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+                <span class="text-label-lg">مؤكد</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="reveal namaa-card h-full bg-surface-card border border-outline-variant rounded-xl p-3xl flex flex-col justify-between gap-xl">
+            <div class="flex items-start gap-xl">
+              <div class="namaa-icon-circle w-16 h-16 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">schedule</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface-variant">أرض البرسيم (3 فدان)</span>
+                <h3 class="font-headline text-headline-md text-on-surface tabular-nums">موعد الري الجاي: الخميس الساعة 7 الصبح</h3>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-md pt-lg border-t border-outline-variant">
+              <span class="font-body text-body-lg text-on-surface-variant">ترعة الشرقية • القطاع 4</span>
+              <span class="inline-flex items-center px-lg py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-lg">مجدول</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-2xl pb-4xl flex flex-col gap-2xl">
+        <h2 class="reveal font-headline text-headline-lg text-on-surface">شكاوى الري السابقة</h2>
+        <div id="complaints-list" class="flex flex-col gap-lg">
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-2xl flex flex-wrap items-center justify-between gap-lg">
+            <div class="flex items-center gap-lg">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hourglass_top</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">انخفاض منسوب المياه في ترعة النصر</h3>
+                <p class="font-body text-body-md text-on-surface-variant">أرض القمح • تم الإرسال من 3 ساعات</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-warning-container text-on-warning-container font-label">
+              <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+              <span class="text-label-lg">قيد المراجعة</span>
+            </span>
+          </article>
+
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-2xl flex flex-wrap items-center justify-between gap-lg">
+            <div class="flex items-center gap-lg">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">تأخير فتح بوابة الري للقطاع 4</h3>
+                <p class="font-body text-body-md text-on-surface-variant">أرض البرسيم • تم الحل الأسبوع الماضي</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-lg py-xs rounded-full bg-success-container text-on-success-container font-label text-label-lg">مقبولة</span>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 4. بيع المخلفات الزراعية (WASTE) ==================== -->
+    <div id="page-waste" class="page-view">
+      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
+        <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
+        <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
+          <path d="M60 112V28M60 46C52 42 48 34 50 26C56 28 60 36 60 46ZM60 46C68 42 72 34 70 26C64 28 60 36 60 46ZM60 66C52 62 48 54 50 46C56 48 60 56 60 66ZM60 66C68 62 72 54 70 46C64 48 60 56 60 66Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-wrap items-center justify-between gap-2xl">
+          <div class="animate-fade-up-1 flex flex-col gap-md max-w-2xl">
+            <h1 class="font-display text-display-lg text-on-primary">بيع المخلفات الزراعية</h1>
+            <p class="font-body text-body-lg text-on-primary/90">
+              حوّل قش الأرز وحطب الذرة وبقايا القمح لدخل إضافي من خلال عروض الشراء المباشرة من مصانع التدوير.
+            </p>
+          </div>
+          <button id="open-waste-modal" type="button" class="namaa-btn namaa-gold-cta inline-flex items-center justify-center gap-md bg-secondary hover:bg-secondary-container text-on-secondary px-2xl py-lg rounded-md font-label">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+            <span class="text-title-md">أضف مخلفات للبيع</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-2xl py-4xl flex flex-col gap-2xl">
+        <div class="flex flex-wrap items-center gap-md border-b border-outline-variant pb-lg" role="tablist">
+          <button id="tab-requests" type="button" role="tab" aria-selected="true" class="namaa-btn px-2xl py-md rounded-full bg-primary text-on-primary font-label">
+            <span class="text-title-md">طلبات الشراء من المصانع (2)</span>
+          </button>
+          <button id="tab-listings" type="button" role="tab" aria-selected="false" class="namaa-btn px-2xl py-md rounded-full bg-surface-card border border-outline-variant text-on-surface font-label hover:bg-primary-container hover:text-primary">
+            <span id="listings-tab-label" class="text-title-md">مخلفاتي المعروضة (3)</span>
+          </button>
+        </div>
+
+        <div id="panel-requests" role="tabpanel" class="flex flex-col gap-xl">
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-3xl flex flex-wrap items-center justify-between gap-2xl">
+            <div class="flex items-center gap-2xl">
+              <div class="namaa-icon-circle w-16 h-16 rounded-full bg-cream-container text-on-cream-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">factory</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-md">
+                  <h2 class="font-headline text-headline-md text-on-surface">مصنع التدوير بالعاشر من رمضان</h2>
+                  <span class="req-status inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label">
+                    <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span class="text-label-md">قيد المراجعة</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface-variant tabular-nums">مطلوب: قش أرز • الكمية: 2 طن • السعر المعروض: 2,800 جنيه للطن</p>
+              </div>
+            </div>
+            <div class="req-actions flex items-center gap-md">
+              <button type="button" class="req-accept namaa-btn bg-primary hover:bg-primary-hover text-on-primary px-2xl py-md rounded-md font-label text-title-md">قبول</button>
+              <button type="button" class="req-reject namaa-btn bg-error-container text-on-error-container hover:bg-error hover:text-on-error px-2xl py-md rounded-md font-label text-title-md">رفض</button>
+            </div>
+          </article>
+
+          <article class="reveal namaa-card bg-surface-card border border-outline-variant rounded-xl p-3xl flex flex-wrap items-center justify-between gap-2xl">
+            <div class="flex items-center gap-2xl">
+              <div class="namaa-icon-circle w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-lg" aria-hidden="true">factory</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-md">
+                  <h2 class="font-headline text-headline-md text-on-surface">شركة الدلتا للأسمدة العضوية</h2>
+                  <span class="req-status inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label">
+                    <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span class="text-label-md">قيد المراجعة</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-lg text-on-surface-variant tabular-nums">مطلوب: حطب ذرة • الكمية: 4 طن • السعر المعروض: 2,200 جنيه للطن</p>
+              </div>
+            </div>
+            <div class="req-actions flex items-center gap-md">
+              <button type="button" class="req-accept namaa-btn bg-primary hover:bg-primary-hover text-on-primary px-2xl py-md rounded-md font-label text-title-md">قبول</button>
+              <button type="button" class="req-reject namaa-btn bg-error-container text-on-error-container hover:bg-error hover:text-on-error px-2xl py-md rounded-md font-label text-title-md">رفض</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="panel-listings" role="tabpanel" class="hidden grid-cols-1 md:grid-cols-3 gap-2xl items-stretch">
+          <article class="namaa-card h-full bg-cream-container text-on-cream-container rounded-xl p-2xl flex flex-col justify-between gap-xl">
+            <div class="flex items-start justify-between gap-md">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-surface-card text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">recycling</span>
+              </div>
+              <span class="inline-flex items-center px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">متاح</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md">قش أرز</h3>
+              <p class="font-body text-body-lg tabular-nums">الكمية: 5 طن • الشرقية</p>
+              <p class="font-title text-title-lg text-primary tabular-nums">2,800 جنيه / طن</p>
+            </div>
+          </article>
+
+          <article class="namaa-card h-full bg-secondary-container text-on-secondary-container rounded-xl p-2xl flex flex-col justify-between gap-xl">
+            <div class="flex items-start justify-between gap-md">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-surface-card text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">recycling</span>
+              </div>
+              <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-card text-on-warning-container font-label text-label-md">محجوز</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md">حطب ذرة</h3>
+              <p class="font-body text-body-lg tabular-nums">الكمية: 4 طن • الجيزة</p>
+              <p class="font-title text-title-lg tabular-nums">2,200 جنيه / طن</p>
+            </div>
+          </article>
+
+          <article class="namaa-card h-full bg-primary-container text-on-primary-container rounded-xl p-2xl flex flex-col justify-between gap-xl">
+            <div class="flex items-start justify-between gap-md">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-surface-card text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">recycling</span>
+              </div>
+              <span class="inline-flex items-center px-md py-xs rounded-full bg-surface-card text-on-success-container font-label text-label-md">متاح</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-md">بقايا قمح</h3>
+              <p class="font-body text-body-lg tabular-nums">الكمية: 3 طن • الجيزة</p>
+              <p class="font-title text-title-lg text-primary tabular-nums">1,950 جنيه / طن</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 5. اسأل نماء (ASK NAMAA) ==================== -->
+    <div id="page-ask" class="page-view">
+      <section class="living-hero text-on-primary relative overflow-hidden py-4xl">
+        <span aria-hidden="true" class="hero-particle-1 pointer-events-none absolute top-8 right-12 w-4 h-4 rounded-full bg-secondary/40"></span>
+        <span aria-hidden="true" class="hero-particle-2 pointer-events-none absolute bottom-10 left-1/3 w-3 h-3 rounded-full bg-on-primary/30"></span>
+        <svg aria-hidden="true" class="animate-wheat-sway pointer-events-none absolute bottom-0 left-8 w-36 h-36 opacity-[0.06] text-on-primary" viewBox="0 0 120 120" fill="none">
+          <path d="M60 112V28M60 46C52 42 48 34 50 26C56 28 60 36 60 46ZM60 46C68 42 72 34 70 26C64 28 60 36 60 46ZM60 66C52 62 48 54 50 46C56 48 60 56 60 66ZM60 66C68 62 72 54 70 46C64 48 60 56 60 66Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="max-w-7xl mx-auto px-2xl relative z-10 flex flex-col gap-md max-w-3xl animate-fade-up-1">
+          <div class="inline-flex items-center gap-sm self-start px-lg py-xs rounded-full bg-secondary-container text-on-secondary-container font-label">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span class="text-label-lg">المساعد الزراعي الذكي</span>
+          </div>
+          <h1 class="font-display text-display-lg text-on-primary">اسأل نماء</h1>
+          <p class="font-body text-body-lg text-on-primary/90">
+            إرشادات فورية عن المحاصيل، مواعيد الري، أسعار المخلفات الزراعية، ومساعدة في استخدام منصة نماء.
+          </p>
+        </div>
+      </section>
+
+      <section class="max-w-5xl mx-auto px-2xl py-4xl flex flex-col gap-2xl">
+        <h2 class="reveal font-headline text-headline-lg text-on-surface text-center">الأسئلة الشائعة — اختار موضوع</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+          <button type="button" data-topic="irrigation" class="topic-btn reveal namaa-card bg-surface-card border border-outline-variant hover:border-tertiary rounded-xl p-2xl flex items-center justify-between gap-lg text-right">
+            <div class="flex items-center gap-lg">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">water_drop</span>
+              </div>
+              <span class="topic-label font-title text-title-lg text-on-surface">مواعيد الري وجداوله</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <button type="button" data-topic="waste" class="topic-btn reveal namaa-card bg-surface-card border border-outline-variant hover:border-secondary rounded-xl p-2xl flex items-center justify-between gap-lg text-right">
+            <div class="flex items-center gap-lg">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">shopping_bag</span>
+              </div>
+              <span class="topic-label font-title text-title-lg text-on-surface">بيع المخلفات والأسعار</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <button type="button" data-topic="status" class="topic-btn reveal namaa-card bg-surface-card border border-outline-variant hover:border-primary rounded-xl p-2xl flex items-center justify-between gap-lg text-right">
+            <div class="flex items-center gap-lg">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">assignment_turned_in</span>
+              </div>
+              <span class="topic-label font-title text-title-lg text-on-surface">حالة طلباتي</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <button type="button" data-topic="crop" class="topic-btn reveal namaa-card bg-surface-card border border-outline-variant hover:border-error rounded-xl p-2xl flex items-center justify-between gap-lg text-right">
+            <div class="flex items-center gap-lg">
+              <div class="namaa-icon-circle w-14 h-14 rounded-full bg-cream-container text-on-cream-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">report_problem</span>
+              </div>
+              <span class="topic-label font-title text-title-lg text-on-surface">مشكلة في الأرض أو المحصول</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="bg-surface-card border-t border-outline-variant py-4xl">
+        <div class="max-w-4xl mx-auto px-2xl flex flex-col gap-2xl">
+          <div id="chat-messages" class="flex flex-col gap-lg min-h-64">
+            <div class="bg-primary-container text-on-primary-container rounded-xl p-2xl max-w-2xl">
+              <p class="font-headline text-headline-md">أهلاً بيك يا عم أحمد، أنا نماء مساعدك الذكي. اختار موضوع من فوق أو اكتب سؤالك هنا على طول.</p>
+            </div>
+          </div>
+
+          <div id="typing-indicator" class="hidden items-center gap-sm bg-primary-container/70 text-on-primary-container rounded-xl px-xl py-md self-start">
+            <span class="dot-1 w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <span class="dot-2 w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <span class="dot-3 w-2.5 h-2.5 rounded-full bg-primary"></span>
+            <span class="font-body text-body-sm">نماء بيكتب الإجابة...</span>
+          </div>
+
+          <form id="chat-form" class="bg-surface-muted border border-outline-variant rounded-full p-sm pr-xl flex items-center gap-md">
+            <input id="chat-input" type="text" placeholder="اكتب سؤالك هنا..." class="flex-1 bg-transparent border-0 font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-0 rounded-md">
+            <button type="submit" aria-label="إرسال السؤال" class="namaa-btn w-12 h-12 rounded-full bg-primary hover:bg-primary-hover text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ==================== MODALS & TOAST ==================== -->
+  <!-- Modal 1: توثيق أرض جديدة -->
+  <div id="land-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm items-center justify-center p-lg">
+    <div class="drawer-open bg-surface-card border border-outline-variant rounded-xl max-w-lg w-full p-2xl flex flex-col gap-xl shadow-xl">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-md">
+        <h2 class="font-headline text-headline-md text-on-surface">تقديم طلب توثيق أرض جديدة</h2>
+        <button id="close-land-modal" type="button" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+      <form id="land-form" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="land-name" class="font-label text-label-lg text-on-surface">اسم الأرض</label>
+          <input id="land-name" type="text" placeholder="مثال: أرض الذرة" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="land-crop" class="font-label text-label-lg text-on-surface">المحصول</label>
+          <input id="land-crop" type="text" value="ذرة شامية" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="land-area" class="font-label text-label-lg text-on-surface">المساحة (فدان)</label>
+            <input id="land-area" type="number" min="1" placeholder="4" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="land-gov" class="font-label text-label-lg text-on-surface">المحافظة</label>
+            <select id="land-gov" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface">
+              <option>الجيزة</option>
+              <option>الشرقية</option>
+              <option>الدقهلية</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="namaa-btn bg-primary hover:bg-primary-hover text-on-primary py-md rounded-md font-label text-title-md">إرسال طلب التوثيق للجمعية</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: تقديم شكوى ري -->
+  <div id="complaint-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm items-center justify-center p-lg">
+    <div class="drawer-open bg-surface-card border border-outline-variant rounded-xl max-w-lg w-full p-2xl flex flex-col gap-xl shadow-xl">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-md">
+        <h2 class="font-headline text-headline-md text-on-surface">تقديم شكوى ري</h2>
+        <button id="close-complaint-modal" type="button" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+      <form id="complaint-form" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="land-select" class="font-label text-label-lg text-on-surface">اختر الأرض</label>
+          <select id="land-select" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface">
+            <option>أرض القمح — الجيزة</option>
+            <option>أرض البرسيم — الشرقية</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="issue-notes" class="font-label text-label-lg text-on-surface">وصف المشكلة</label>
+          <textarea id="issue-notes" rows="3" placeholder="اكتب وصف مختصر للمشكلة..." class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required></textarea>
+        </div>
+        <button type="submit" class="namaa-btn bg-primary hover:bg-primary-hover text-on-primary py-md rounded-md font-label text-title-md">إرسال الشكوى لمسؤول الري</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: أضف مخلفات للبيع -->
+  <div id="waste-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-sm items-center justify-center p-lg">
+    <div class="drawer-open bg-surface-card border border-outline-variant rounded-xl max-w-lg w-full p-2xl flex flex-col gap-xl shadow-xl">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-md">
+        <h2 class="font-headline text-headline-md text-on-surface">إضافة مخلفات زراعية للبيع</h2>
+        <button id="close-waste-modal" type="button" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+      <form id="waste-form" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="waste-type" class="font-label text-label-lg text-on-surface">نوع المخلفات</label>
+          <select id="waste-type" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface">
+            <option>قش أرز</option>
+            <option>حطب ذرة</option>
+            <option>بقايا قمح</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="waste-qty" class="font-label text-label-lg text-on-surface">الكمية (طن)</label>
+            <input id="waste-qty" type="number" min="1" placeholder="5" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="waste-price" class="font-label text-label-lg text-on-surface">السعر المطلوب / طن</label>
+            <input id="waste-price" type="number" min="100" placeholder="2800" class="rounded-md bg-surface-muted border border-outline-variant px-lg py-sm font-body text-body-md text-on-surface" required>
+          </div>
+        </div>
+        <button type="submit" class="namaa-btn bg-primary hover:bg-primary-hover text-on-primary py-md rounded-md font-label text-title-md">نشر العرض في السوق</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="toast" role="status" class="hidden fixed bottom-6 left-6 z-50 bg-primary text-on-primary px-xl py-md rounded-lg shadow-lg items-center gap-sm">
+    <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-label text-label-lg">تم تنفيذ العملية بنجاح ✓</span>
+  </div>
+
+  <!-- Unified Website Footer -->
+  <footer class="bg-primary text-on-primary py-3xl border-t border-on-primary/15">
+    <div class="max-w-7xl mx-auto px-2xl grid grid-cols-1 md:grid-cols-3 gap-2xl items-start">
+      <div class="flex flex-col gap-sm">
+        <span class="font-headline text-headline-md text-on-primary">نماء | NAMAA</span>
+        <p class="font-body text-body-md text-on-primary/80">منصة زراعية ذكية لخدمة المزارع المصري في إدارة الأرض والري وبيع المخلفات.</p>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <span class="font-title text-title-md text-on-primary">روابط سريعة</span>
+        <div class="flex flex-wrap gap-lg font-body text-body-md text-on-primary/85">
+          <button type="button" data-page="home" class="page-switch-trigger hover:text-secondary">الرئيسية</button>
+          <button type="button" data-page="lands" class="page-switch-trigger hover:text-secondary">أراضي ومحاصيلي</button>
+          <button type="button" data-page="irrigation" class="page-switch-trigger hover:text-secondary">جدول الري</button>
+          <button type="button" data-page="waste" class="page-switch-trigger hover:text-secondary">بيع المخلفات</button>
+          <button type="button" data-page="ask" class="page-switch-trigger hover:text-secondary">اسأل نماء</button>
+        </div>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <span class="font-title text-title-md text-on-primary">تواصل معنا</span>
+        <p class="font-body text-body-md text-on-primary/80">الخط الساخن للجمعية الزراعية: 16220</p>
+        <p class="font-label text-label-md text-on-primary/70">© 2026 NAMAA. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Unified Page Tab Switching with Smooth Animation
+      const pages = document.querySelectorAll('.page-view');
+      const navTabs = document.querySelectorAll('.main-nav-tab');
+      const pageTitles = {
+        home: 'نماء | NAMAA — الصفحة الرئيسية',
+        lands: 'نماء | NAMAA — أراضي ومحاصيلي',
+        irrigation: 'نماء | NAMAA — جدول الري والشكاوى',
+        waste: 'نماء | NAMAA — بيع المخلفات الزراعية',
+        ask: 'نماء | NAMAA — اسأل نماء'
+      };
+      let currentPageId = 'home';
+
+      function triggerRevealsIn(container) {
+        const els = container.querySelectorAll('.reveal');
+        els.forEach((el, idx) => {
+          el.classList.remove('is-visible');
+          el.style.transitionDelay = `${(idx % 6) * 70}ms`;
+          requestAnimationFrame(() => {
+            setTimeout(() => el.classList.add('is-visible'), 40);
+          });
+        });
+      }
+
+      function switchPage(targetPage) {
+        if (!targetPage || targetPage === currentPageId) return;
+        const currentEl = document.getElementById(`page-${currentPageId}`);
+        const nextEl = document.getElementById(`page-${targetPage}`);
+        if (!nextEl) return;
+
+        // Update active tab styling in header
+        navTabs.forEach(tab => {
+          const isActive = tab.dataset.page === targetPage;
+          if (isActive) {
+            tab.classList.add('bg-surface-card', 'text-primary');
+            tab.classList.remove('nav-link', 'text-on-primary/90', 'hover:bg-on-primary/10');
+          } else {
+            tab.classList.remove('bg-surface-card', 'text-primary');
+            tab.classList.add('nav-link', 'text-on-primary/90', 'hover:bg-on-primary/10');
+          }
+        });
+
+        // Animate out current page, then animate in next page
+        if (currentEl) {
+          currentEl.classList.add('leaving-page');
+          setTimeout(() => {
+            currentEl.classList.remove('active-page', 'leaving-page');
+            nextEl.classList.add('active-page');
+            currentPageId = targetPage;
+            document.title = pageTitles[targetPage] || 'نماء | NAMAA';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerRevealsIn(nextEl);
+          }, 180);
+        }
+      }
+
+      document.querySelectorAll('.page-switch-trigger').forEach(btn => {
+        btn.addEventListener('click', () => switchPage(btn.dataset.page));
+      });
+
+      // Trigger initial reveals on Home
+      triggerRevealsIn(document.getElementById('page-home'));
+
+      // 2. Sticky Navbar Scroll Shadow
+      const navbar = document.getElementById('top-navbar');
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('navbar-scrolled', window.scrollY > 12);
+      }, { passive: true });
+
+      // 3. Button Ripple Effect
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.namaa-btn');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const wave = document.createElement('span');
+        wave.className = 'ripple-wave';
+        wave.style.width = wave.style.height = size + 'px';
+        wave.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        wave.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(wave);
+        setTimeout(() => wave.remove(), 600);
+      });
+
+      // 4. Live Animated Counters
+      document.querySelectorAll('.live-counter').forEach(el => {
+        const target = parseInt(el.dataset.target || '0', 10);
+        const duration = 900;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased);
+          if (progress < 1) requestAnimationFrame(step);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(step);
+      });
+
+      // 5. Live Irrigation Countdown Timer (synced across pages)
+      const countdownEls = document.querySelectorAll('.live-irrigation-countdown');
+      let totalSeconds = 14 * 3600 + 22 * 60 + 45;
+      setInterval(() => {
+        if (totalSeconds > 0) totalSeconds--;
+        const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSeconds % 60).padStart(2, '0');
+        countdownEls.forEach(el => el.textContent = `${h}:${m}:${s}`);
+      }, 1000);
+
+      // 6. Toast Helper
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      const showToast = (msg) => {
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 3500);
+      };
+
+      // 7. Notifications Drawer
+      const bellBtn = document.getElementById('notif-bell-btn');
+      const dropdown = document.getElementById('notif-dropdown');
+      const markReadBtn = document.getElementById('mark-read-btn');
+      const badge = document.getElementById('notif-badge');
+      const filterBtns = document.querySelectorAll('.notif-filter-btn');
+      const notifItems = document.querySelectorAll('.notif-item');
+
+      bellBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = dropdown.classList.contains('hidden');
+        dropdown.classList.toggle('hidden', !isHidden);
+        dropdown.classList.toggle('flex', isHidden);
+        if (isHidden) dropdown.classList.add('drawer-open');
+        bellBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target) && !bellBtn.contains(e.target)) {
+          dropdown.classList.add('hidden');
+          dropdown.classList.remove('flex', 'drawer-open');
+          bellBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.notifFilter;
+          filterBtns.forEach(b => { b.classList.remove('bg-primary', 'text-on-primary'); b.classList.add('bg-surface-muted', 'text-on-surface-variant'); });
+          btn.classList.remove('bg-surface-muted', 'text-on-surface-variant');
+          btn.classList.add('bg-primary', 'text-on-primary');
+          notifItems.forEach(item => {
+            const match = filter === 'all' || item.dataset.notifCat === filter;
+            item.classList.toggle('hidden', !match);
+            item.classList.toggle('flex', match);
+          });
+        });
+      });
+      markReadBtn.addEventListener('click', () => {
+        badge.classList.add('hidden');
+        document.querySelectorAll('.notif-dot').forEach(dot => dot.classList.add('hidden'));
+        markReadBtn.textContent = 'تمت القراءة ✓';
+      });
+
+      // 8. Land Modal & Form
+      const landModal = document.getElementById('land-modal');
+      const showLandModal = () => { landModal.classList.remove('hidden'); landModal.classList.add('flex'); };
+      const hideLandModal = () => { landModal.classList.add('hidden'); landModal.classList.remove('flex'); };
+      document.getElementById('open-land-modal').addEventListener('click', showLandModal);
+      document.querySelectorAll('.open-land-modal-btn').forEach(b => b.addEventListener('click', showLandModal));
+      document.getElementById('close-land-modal').addEventListener('click', hideLandModal);
+
+      let totalLands = 3, totalFeddans = 10;
+      document.getElementById('land-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('land-name').value.trim();
+        const crop = document.getElementById('land-crop').value.trim();
+        const area = parseInt(document.getElementById('land-area').value, 10) || 1;
+        const gov = document.getElementById('land-gov').value;
+        const card = document.createElement('article');
+        card.className = 'animate-fade-up-1 namaa-card bg-surface-card border-2 border-primary rounded-xl p-3xl flex flex-wrap items-center justify-between gap-2xl';
+        card.innerHTML = `
+          <div class="flex items-center gap-2xl">
+            <div class="namaa-icon-circle w-20 h-20 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-display-lg">eco</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-md">
+                <h3 class="font-headline text-headline-md text-on-surface">${name}</h3>
+                <span class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-warning-container text-on-warning-container font-label">
+                  <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning"></span>
+                  <span class="text-label-lg">قيد المراجعة</span>
+                </span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface-variant tabular-nums">المساحة: ${area} فدان • المحصول: ${crop} • محافظة ${gov}</p>
+              <p class="font-body text-body-md text-on-surface-variant">تم إرسال طلب التوثيق للجمعية الزراعية الآن وجاري المراجعة</p>
+            </div>
+          </div>`;
+        document.getElementById('lands-list').prepend(card);
+        totalLands++; totalFeddans += area;
+        document.getElementById('lands-summary').textContent = `إجمالي: ${totalLands} أراضٍ (${totalFeddans} فدان)`;
+        e.target.reset(); hideLandModal();
+        showToast('تم إرسال طلب التوثيق بنجاح ✓');
+      });
+
+      // 9. Complaint Modal & Form
+      const compModal = document.getElementById('complaint-modal');
+      document.getElementById('open-complaint-modal').addEventListener('click', () => { compModal.classList.remove('hidden'); compModal.classList.add('flex'); });
+      document.getElementById('close-complaint-modal').addEventListener('click', () => { compModal.classList.add('hidden'); compModal.classList.remove('flex'); });
+      document.getElementById('complaint-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const land = document.getElementById('land-select').value;
+        const notes = document.getElementById('issue-notes').value.trim();
+        const card = document.createElement('article');
+        card.className = 'animate-fade-up-1 namaa-card bg-surface-card border-2 border-primary rounded-xl p-2xl flex flex-wrap items-center justify-between gap-lg';
+        card.innerHTML = `
+          <div class="flex items-center gap-lg">
+            <div class="namaa-icon-circle w-14 h-14 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md">hourglass_top</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface">${notes}</h3>
+              <p class="font-body text-body-md text-on-surface-variant">${land} • تم الإرسال الآن</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-warning-container text-on-warning-container font-label">
+            <span class="animate-calm-pulse w-2 h-2 rounded-full bg-warning"></span>
+            <span class="text-label-lg">قيد المراجعة</span>
+          </span>`;
+        document.getElementById('complaints-list').prepend(card);
+        e.target.reset(); compModal.classList.add('hidden'); compModal.classList.remove('flex');
+        showToast('تم إرسال شكوى الري بنجاح ✓');
+      });
+
+      // 10. Waste Sub-tabs, Accept/Reject & Modal
+      const tabReq = document.getElementById('tab-requests');
+      const tabList = document.getElementById('tab-listings');
+      const panelReq = document.getElementById('panel-requests');
+      const panelList = document.getElementById('panel-listings');
+      const activateWasteTab = (which) => {
+        if (which === 'requests') {
+          panelReq.classList.remove('hidden'); panelReq.classList.add('flex', 'animate-fade-up-1');
+          panelList.classList.add('hidden'); panelList.classList.remove('grid');
+          tabReq.className = 'namaa-btn px-2xl py-md rounded-full bg-primary text-on-primary font-label';
+          tabList.className = 'namaa-btn px-2xl py-md rounded-full bg-surface-card border border-outline-variant text-on-surface font-label hover:bg-primary-container hover:text-primary';
+        } else {
+          panelList.classList.remove('hidden'); panelList.classList.add('grid', 'animate-fade-up-1');
+          panelReq.classList.add('hidden'); panelReq.classList.remove('flex');
+          tabList.className = 'namaa-btn px-2xl py-md rounded-full bg-primary text-on-primary font-label';
+          tabReq.className = 'namaa-btn px-2xl py-md rounded-full bg-surface-card border border-outline-variant text-on-surface font-label hover:bg-primary-container hover:text-primary';
+        }
+      };
+      tabReq.addEventListener('click', () => activateWasteTab('requests'));
+      tabList.addEventListener('click', () => activateWasteTab('listings'));
+
+      document.querySelectorAll('.req-accept').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('article');
+          card.classList.add('accept-pulse', 'border-primary');
+          card.querySelector('.req-status').className = 'req-status inline-flex items-center px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md';
+          card.querySelector('.req-status').textContent = 'تم القبول ✓';
+          card.querySelector('.req-actions').innerHTML = '<span class="px-lg py-sm rounded-md bg-success-container text-on-success-container font-label text-title-md">تم التأكيد مع المصنع ✓</span>';
+          showToast('تم قبول طلب المصنع بنجاح ✓');
+        });
+      });
+      document.querySelectorAll('.req-reject').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('article');
+          card.querySelector('.req-status').className = 'req-status inline-flex items-center px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-md';
+          card.querySelector('.req-status').textContent = 'تم الرفض';
+          card.querySelector('.req-actions').innerHTML = '<span class="px-lg py-sm rounded-md bg-surface-muted text-on-surface-variant font-label text-label-lg">تم رفض العرض</span>';
+          showToast('تم رفض طلب المصنع');
+        });
+      });
+
+      const wasteModal = document.getElementById('waste-modal');
+      let listingsCount = 3;
+      document.getElementById('open-waste-modal').addEventListener('click', () => { wasteModal.classList.remove('hidden'); wasteModal.classList.add('flex'); });
+      document.getElementById('close-waste-modal').addEventListener('click', () => { wasteModal.classList.add('hidden'); wasteModal.classList.remove('flex'); });
+      document.getElementById('waste-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('waste-type').value;
+        const qty = document.getElementById('waste-qty').value;
+        const price = document.getElementById('waste-price').value;
+        const card = document.createElement('article');
+        card.className = 'animate-fade-up-1 namaa-card h-full bg-cream-container text-on-cream-container border-2 border-primary rounded-xl p-2xl flex flex-col justify-between gap-xl';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-md">
+            <div class="namaa-icon-circle w-14 h-14 rounded-full bg-surface-card text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-lg">recycling</span>
+            </div>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">متاح الآن</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-headline text-headline-md">${type}</h3>
+            <p class="font-body text-body-lg tabular-nums">الكمية: ${qty} طن • الجيزة</p>
+            <p class="font-title text-title-lg text-primary tabular-nums">${Number(price).toLocaleString('en-US')} جنيه / طن</p>
+          </div>`;
+        panelList.prepend(card);
+        listingsCount++;
+        document.getElementById('listings-tab-label').textContent = `مخلفاتي المعروضة (${listingsCount})`;
+        activateWasteTab('listings');
+        e.target.reset(); wasteModal.classList.add('hidden'); wasteModal.classList.remove('flex');
+        showToast('تم نشر عرض المخلفات في السوق بنجاح ✓');
+      });
+
+      // 11. Ask Namaa Interactive Chat
+      const chatMessages = document.getElementById('chat-messages');
+      const typingIndicator = document.getElementById('typing-indicator');
+      const topicReplies = {
+        irrigation: 'موعد الري الجاي لأرض القمح (5 فدان) بكرة الساعة 6 الصبح على ترعة النصر القطاع 2، ولأرض البرسيم يوم الخميس الساعة 7 الصبح.',
+        waste: 'سعر طن قش الأرز اليوم 2,800 جنيه، وحطب الذرة 2,200 جنيه. وعندك حالياً عرضين شراء من مصنع العاشر وشركة الدلتا في صفحة بيع المخلفات.',
+        status: 'عندك أرض القمح موثقة ومقبولة، وأرض البرسيم قيد المراجعة في الجمعية، وشكوى ترعة النصر قيد المتابعة مع مسؤول الري.',
+        crop: 'لو لاحظت أي اصفرار أو ضعف في المحصول، صور الورقة أو ابعت شكوى مباشرة من صفحة جدول الري والشكاوى وهيتابع معاك المهندس الزراعي.'
+      };
+      const appendReply = (userText, botText) => {
+        const uBubble = document.createElement('div');
+        uBubble.className = 'bg-surface-muted border border-outline-variant rounded-xl p-xl self-end max-w-xl animate-fade-up-1';
+        uBubble.innerHTML = `<p class="font-body text-body-lg text-on-surface">${userText}</p>`;
+        chatMessages.appendChild(uBubble);
+        typingIndicator.classList.remove('hidden'); typingIndicator.classList.add('flex');
+        setTimeout(() => {
+          typingIndicator.classList.add('hidden'); typingIndicator.classList.remove('flex');
+          const bBubble = document.createElement('div');
+          bBubble.className = 'bg-primary-container text-on-primary-container rounded-xl p-xl max-w-2xl animate-fade-up-1';
+          bBubble.innerHTML = `<p class="font-body text-body-lg">${botText}</p>`;
+          chatMessages.appendChild(bBubble);
+        }, 900);
+      };
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.topic;
+          const label = btn.querySelector('.topic-label').textContent;
+          appendReply(label, topicReplies[key]);
+        });
+      });
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const val = input.value.trim();
+        if (!val) return;
+        let reply = 'تم استلام سؤالك يا عم أحمد، وبنصحك تراجع جدول الري بدري قبل موجة الحر وتتابع عروض المصانع في صفحة بيع المخلفات.';
+        if (val.includes('ري') || val.includes('مياه')) reply = topicReplies.irrigation;
+        else if (val.includes('قش') || val.includes('مخلفات') || val.includes('سعر')) reply = topicReplies.waste;
+        else if (val.includes('طلب') || val.includes('أرض')) reply = topicReplies.status;
+        appendReply(val, reply);
+        input.value = '';
+      });
+    });
+  </script>
+</body>
+</html>
